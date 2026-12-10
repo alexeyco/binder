@@ -13,5 +13,5 @@ require (
 	github.com/dlclark/regexp2 v1.1.6 // indirect
 	github.com/mattn/go-colorable v0.0.9 // indirect
 	github.com/mattn/go-isatty v0.0.4 // indirect
-	golang.org/x/sys v0.0.0-20190204203706-41f3e6584952 // indirect
+	golang.org/x/sys v0.6.0 // indirect
 )
