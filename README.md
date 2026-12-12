@@ -1,52 +1,58 @@
 # Binder
+
 High level go to Lua binder. Write less, do more.
 
-[![Travis](https://img.shields.io/travis/alexeyco/binder.svg)](https://travis-ci.org/alexeyco/binder)
-[![Coverage Status](https://coveralls.io/repos/github/alexeyco/binder/badge.svg?branch=master)](https://coveralls.io/github/alexeyco/binder?branch=master)
-[![Go Report Card](https://goreportcard.com/badge/github.com/alexeyco/binder)](https://goreportcard.com/report/github.com/alexeyco/binder)&nbsp;[![GoDoc](https://godoc.org/github.com/alexeyco/binder?status.svg)](https://godoc.org/github.com/alexeyco/binder)
+[![Go Reference](https://pkg.go.dev/badge/github.com/alexeyco/binder.svg)](https://pkg.go.dev/github.com/alexeyco/binder)
+[![Go Report Card](https://goreportcard.com/badge/github.com/alexeyco/binder)](https://goreportcard.com/report/github.com/alexeyco/binder)
 [![license](https://img.shields.io/github/license/alexeyco/binder.svg)](https://github.com/alexeyco/binder)
 [![binder](https://img.shields.io/badge/awesome-go-red.svg)](https://github.com/avelino/awesome-go#embeddable-scripting-languages)
 
-Package binder allows to easily bind to Lua. Based on [gopher-lua](https://github.com/yuin/gopher-lua).
-
-*Write less, do more!*
+Package binder binds Go functions and values to Lua on top of
+[gopher-lua](https://github.com/yuin/gopher-lua).
 
 1. [Killer-feature](#killer-feature)
 1. [Installation](#installation)
 1. [Examples](#examples)
-    1. [Functions](#functions)
-    1. [Modules](#modules)
-    1. [Tables](#tables)
-    1. [Options](#options)
-    1. [Killer-featured errors](#killer-featured-errors)
+   1. [Functions](#functions)
+   1. [Modules](#modules)
+   1. [Tables](#tables)
+   1. [Options](#options)
+   1. [Killer-featured errors](#killer-featured-errors)
 1. [License](#license)
 
 ## Killer-feature
 
-You can display detailed information about the error and get something like this:
+You can display detailed information about the error and get something like
+this:
 
 ![Error](https://raw.githubusercontent.com/alexeyco/binder/master/Error.png)
 
-See [_example/04-highlight-errors](https://github.com/alexeyco/binder/tree/master/_example/04-highlight-errors). And [read more](#killer-featured-errors) about it.
+See
+[_example/04-highlight-errors](https://github.com/alexeyco/binder/tree/master/_example/04-highlight-errors).
+And [read more](#killer-featured-errors) about it.
 
 ## Installation
+
+```sh
+go get github.com/alexeyco/binder
 ```
-$ go get -u github.com/alexeyco/binder
+
+To run the tests from the repository root:
+
+```sh
+make test
 ```
-To run unit tests:
-```
-$ cd $GOPATH/src/github.com/alexeyco/binder
-$ go test -cover
-```
+
 To see why you need to bind go to lua (need few minutes):
-```
-$ cd $GOPATH/src/github.com/alexeyco/binder
-$ go test -bench=.
+
+```sh
+make bench
 ```
 
 ## Examples
 
 ### Functions
+
 ```go
 package main
 
@@ -87,6 +93,7 @@ func main() {
 ```
 
 ### Modules
+
 ```go
 package main
 
@@ -127,7 +134,9 @@ func main() {
 }
 
 ```
+
 ### Tables
+
 ```go
 package main
 
@@ -184,6 +193,7 @@ func main() {
 ```
 
 ### Options
+
 ```go
 // Options binder options object
 type Options struct {
@@ -197,9 +207,12 @@ type Options struct {
 	IncludeGoStackTrace bool
 }
 ```
-Read [more](https://github.com/yuin/gopher-lua#miscellaneous-luanewstate-options).
+
+Read
+[more](https://github.com/yuin/gopher-lua#miscellaneous-luanewstate-options).
 
 For example:
+
 ```go
 b := binder.New(binder.Options{
 	SkipOpenLibs: true,
@@ -225,7 +238,7 @@ type Person struct {
 
 func main() {
 	b := binder.New()
-	
+
 	// ...
 
 	if err := b.DoString(`-- some string`); err != nil {
@@ -243,32 +256,13 @@ func main() {
 }
 ```
 
-Note: if `SkipOpenLibs` is `true`, not all open libs will be skipped in contrast to the basic logic of 
-[gopher-lua](https://github.com/yuin/gopher-lua). If you set `SkipOpenLibs` to `true`, the following 
-basic libraries will be loaded: all [basic functions](https://www.lua.org/manual/5.1/manual.html#5.1), 
-[table](https://www.lua.org/manual/5.1/manual.html#5.5) and [package](https://www.lua.org/manual/5.1/manual.html#5.3).
+Note: if `SkipOpenLibs` is `true`, not all open libs will be skipped in contrast
+to the basic logic of [gopher-lua](https://github.com/yuin/gopher-lua). If you
+set `SkipOpenLibs` to `true`, the following basic libraries will be loaded: all
+[basic functions](https://www.lua.org/manual/5.1/manual.html#5.1),
+[table](https://www.lua.org/manual/5.1/manual.html#5.5) and
+[package](https://www.lua.org/manual/5.1/manual.html#5.3).
 
 ## License
-```
-MIT License
 
-Copyright (c) 2017 Alexey Popov
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+[MIT](LICENSE)
