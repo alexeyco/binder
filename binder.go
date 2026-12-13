@@ -37,6 +37,11 @@ func (b *Binder) DoFile(f string) error {
 	})
 }
 
+// Close closes the underlying lua state; a closed binder must not be reused
+func (b *Binder) Close() {
+	b.state.Close()
+}
+
 // do applies returns improved errors if it needed
 func (b *Binder) do(err error, h errSourceHandler) error {
 	if err != nil {
@@ -75,7 +80,6 @@ func New(opts ...Options) *Binder {
 	}
 
 	s := lua.NewState(options...)
-	defer s.Close()
 
 	if len(opts) > 0 && opts[0].SkipOpenLibs {
 		type lib struct {
