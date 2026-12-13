@@ -37,3 +37,23 @@ func TestNew(t *testing.T) {
 		t.Error("Wrong binder instance")
 	}
 }
+
+// TestBinder_ModuleStringField reproduces the panic from issue #3: a module
+// string field used from a lua script on gopher-lua v1.1.0, where the state
+// must survive past New().
+func TestBinder_ModuleStringField(t *testing.T) {
+	b := New()
+	m := b.Module("request")
+	m.String("host", "foo")
+
+	if err := b.DoString(`local r = require 'request'; print(r.host)`); err != nil {
+		t.Errorf("DoString failed: %s", err.Error())
+	}
+
+	b.Close()
+}
+
+func TestBinder_Close(t *testing.T) {
+	b := New()
+	b.Close()
+}

@@ -5,7 +5,7 @@ go 1.18
 require (
 	github.com/alecthomas/chroma v0.6.3
 	github.com/fatih/color v1.7.0
-	github.com/yuin/gopher-lua v0.0.0-20190206043414-8bfc7677f583
+	github.com/yuin/gopher-lua v1.1.0
 )
 
 require (
